@@ -8,7 +8,15 @@ repos:
         entry: python -m pre_commit_hooks.check_yaml
         language: system
         types: [yaml]
-      # TODO 4: добавьте ruff-check, затем ruff-format.
-      # Область Python hooks: ^02-code-and-data/practice/(src|tests)/.*\.py$
-      # Для обоих: language: system, types: [python].
-      # pre-commit сам передаёт подходящие имена файлов в конец entry.
+      - id: ruff-check
+        name: Ruff lint
+        entry: python -m ruff check --fix
+        language: system
+        types: [python]
+        files: ^02-code-and-data/practice/(src|tests)/.*\.py$
+      - id: ruff-format
+        name: Ruff format
+        entry: python -m ruff format
+        language: system
+        types: [python]
+        files: ^02-code-and-data/practice/(src|tests)/.*\.py$

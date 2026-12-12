@@ -1,6 +1,12 @@
 """Расчёт метрик регрессии."""
 
-# TODO 2: реализуйте regression_metrics(y_true, y_pred).
-# Верните словарь с единственным ключом "rmse" и значением Python float.
-# Используйте root_mean_squared_error из sklearn.metrics.
-# Функция не должна обучать модель, читать файлы или менять входные массивы.
+from numpy.typing import ArrayLike
+from sklearn.metrics import root_mean_squared_error
+
+
+def regression_metrics(y_true: ArrayLike, y_pred: ArrayLike) -> dict[str, float]:
+    """Return RMSE for nonempty one-dimensional inputs of equal length.
+
+    The input arrays or lists are not modified.
+    """
+    return {"rmse": float(root_mean_squared_error(y_true, y_pred))}

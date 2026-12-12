@@ -1,5 +1,5 @@
 """Pure transformations: no files, network, model fitting or global state."""
-import json
+
 import numpy as np
 import pandas as pd
 
@@ -37,9 +37,26 @@ def prepare_features(frame):
     return result.to_dict(orient="records")
 
 
-def prepare_training_data(frame):
-    """TODO 3: опишите вход, результат, фильтр и ошибки в Google-style."""
-    # TODO 3: добавьте аннотации входа и выхода, не меняя реализацию.
+def prepare_training_data(frame: pd.DataFrame) -> pd.DataFrame:
+    """Prepare labeled trips with durations from 1 to 60 minutes inclusive.
+
+    Args:
+        frame: Table containing ``PULocationID``, ``DOLocationID``,
+            ``lpep_pickup_datetime`` and ``lpep_dropoff_datetime``.
+            Timestamps must be convertible by pandas. Zone IDs must be
+            integers from 1 to 265, explicit -1, or missing values.
+
+    Returns:
+        A new DataFrame with converted timestamps and a ``duration`` column
+        in minutes. Rows with invalid or missing timestamps and durations
+        outside [1, 60] are excluded. Remaining rows retain their index and
+        order; the result may be empty. The original DataFrame is never modified.
+
+    Raises:
+        ValueError: If required columns are missing, column names are
+            duplicated, or a retained row has an invalid zone ID (boolean,
+            nonnumeric, nonfinite, fractional, or outside 1..265 and -1).
+    """
     require_columns(frame, (*FEATURES, PICKUP, DROPOFF))
     result = frame.copy()
     for name in (PICKUP, DROPOFF):

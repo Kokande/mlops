@@ -5,5 +5,4 @@ language = "ru"
 html_theme = "alabaster"
 exclude_patterns = ["_build"]
 
-# TODO 3: подключите sphinx.ext.autodoc и sphinx.ext.napoleon.
-extensions = []
+extensions = ["sphinx.ext.autodoc", "sphinx.ext.napoleon"]
